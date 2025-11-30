@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Content Creator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.6s ease;
+            padding: 20px;
+        }
+
+        /* Theme Backgrounds */
+        body.Professional {
+            background: linear-gradient(135deg, #0A66C2 0%, #004182 100%);
+        }
+
+        body.Gen-Z {
+            background: linear-gradient(135deg, #F5E6D3 0%, #E8D5C4 100%);
+        }
+
+        body.Inspirational {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFD93D 100%);
+        }
+
+        body.Funny {
+            background: linear-gradient(135deg, #8338EC 0%, #FF006E 100%);
+        }
+
+        /* Decorative Shapes */
+        .shape {
+            position: fixed;
+            border-radius: 50%;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            background: white;
+            top: -100px;
+            right: -100px;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            background: white;
+            bottom: 50px;
+            left: -50px;
+        }
+
+        .shape3 {
+            width: 150px;
+            height: 150px;
+            background: white;
+            top: 50%;
+            right: 10%;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .Professional h1 { color: #0A66C2; }
+        .Gen-Z h1 { color: #C17767; }
+        .Inspirational h1 { color: #FF6B6B; }
+        .Funny h1 { color: #8338EC; }
+
+        .subtitle {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #0A66C2;
+            background: white;
+            box-shadow: 0 5px 15px rgba(10, 102, 194, 0.1);
+        }
+
+        .Professional input:focus, .Professional select:focus { border-color: #0A66C2; box-shadow: 0 5px 15px rgba(10, 102, 194, 0.1); }
+        .Gen-Z input:focus, .Gen-Z select:focus { border-color: #C17767; box-shadow: 0 5px 15px rgba(193, 119, 103, 0.1); }
+        .Inspirational input:focus, .Inspirational select:focus { border-color: #FF6B6B; box-shadow: 0 5px 15px rgba(255, 107, 107, 0.1); }
+        .Funny input:focus, .Funny select:focus { border-color: #8338EC; box-shadow: 0 5px 15px rgba(131, 56, 236, 0.1); }
+
+        .vibe-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .vibe-card {
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .vibe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .vibe-card.selected {
+            border-width: 3px;
+        }
+
+        .vibe-card.professional.selected { border-color: #0A66C2; background: #e3f2fd; }
+        .vibe-card.genz.selected { border-color: #C17767; background: #FFF8F0; }
+        .vibe-card.inspirational.selected { border-color: #FF6B6B; background: #ffe5e5; }
+        .vibe-card.funny.selected { border-color: #8338EC; background: #f3e5ff; }
+
+        .vibe-emoji {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .vibe-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .Professional button { background: linear-gradient(135deg, #0A66C2, #004182); }
+        .Gen-Z button { background: linear-gradient(135deg, #C17767, #A0604F); }
+        .Inspirational button { background: linear-gradient(135deg, #FF6B6B, #FFD93D); }
+        .Funny button { background: linear-gradient(135deg, #8338EC, #FF006E); }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 20px;
+            animation: fadeIn 0.5s ease;
+            position: relative;
+        }
+
+        .Professional .result { background: #e3f2fd; border-left: 5px solid #0A66C2; }
+        .Gen-Z .result { background: #FFF8F0; border-left: 5px solid #C17767; }
+        .Inspirational .result { background: #ffe5e5; border-left: 5px solid #FF6B6B; }
+        .Funny .result { background: #f3e5ff; border-left: 5px solid #8338EC; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .result-content {
+            white-space: pre-line;
+            line-height: 1.8;
+            color: #444;
+            font-size: 1.05em;
+        }
+
+        .copy-btn {
+            margin-top: 15px;
+            padding: 12px;
+            background: #28a745;
+            font-size: 0.95em;
+        }
+
+        .copy-btn:hover {
+            background: #218838;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0A66C2;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .vibe-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="Professional">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>✨ Vibe Content Creator</h1>
+            <p class="subtitle">Create scroll-stopping content in seconds</p>
+        </div>
+
+        <form method="POST" action="/" id="contentForm">
+            <div class="form-group">
+                <label for="topic">What should I write about? 💭</label>
+                <input type="text" name="topic" id="topic" placeholder="e.g., The importance of drinking water" required>
+            </div>
+
+            <div class="form-group">
+                <label>Choose Your Vibe ✨</label>
+                <input type="hidden" name="vibe" id="vibeInput" value="Professional">
+                <div class="vibe-options">
+                    <div class="vibe-card professional selected" data-vibe="Professional">
+                        <span class="vibe-emoji">👔</span>
+                        <div class="vibe-name">Professional</div>
+                    </div>
+                    <div class="vibe-card funny" data-vibe="Funny">
+                        <span class="vibe-emoji">😂</span>
+                        <div class="vibe-name">Funny</div>
+                    </div>
+                    <div class="vibe-card inspirational" data-vibe="Inspirational">
+                        <span class="vibe-emoji">💡</span>
+                        <div class="vibe-name">Inspirational</div>
+                    </div>
+                    <div class="vibe-card genz" data-vibe="Gen-Z">
+                        <span class="vibe-emoji">😎</span>
+                        <div class="vibe-name">Gen-Z</div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">Generate Content ✨</button>
+        </form>
+
+        <div id="loadingDiv" style="display: none;">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p id="loadingText">🤖 AI is crafting your content...</p>
+            </div>
+        </div>
+
+        {% if generated_content %}
+        <div class="result">
+            <h3>🎉 Your Content is Ready!</h3>
+            <div class="result-content">{{ generated_content }}</div>
+            <button class="copy-btn" onclick="copyContent()">📋 Copy to Clipboard</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        let selectedVibe = 'Professional';
+
+        // Handle vibe selection
+        document.querySelectorAll('.vibe-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.vibe-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedVibe = this.dataset.vibe;
+                document.getElementById('vibeInput').value = selectedVibe;
+                document.body.className = selectedVibe;
+            });
+        });
+
+        // Show loading animation on form submit
+        document.getElementById('contentForm').addEventListener('submit', function() {
+            const submitBtn = document.getElementById('submitBtn');
+            const loadingDiv = document.getElementById('loadingDiv');
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Generating... 🔄';
+            loadingDiv.style.display = 'block';
+            
+            // Fun loading messages that rotate
+            const messages = [
+                '🤖 AI is thinking really hard...',
+                '✨ Crafting the perfect words...',
+                '🎨 Adding some creative flair...',
+                '🔥 Making it absolutely fire...',
+                '💡 Polishing the final touches...'
+            ];
+            
+            let messageIndex = 0;
+            const messageInterval = setInterval(() => {
+                messageIndex = (messageIndex + 1) % messages.length;
+                document.getElementById('loadingText').textContent = messages[messageIndex];
+            }, 2000);
+            
+            // Store interval ID to clear it if needed
+            window.loadingInterval = messageInterval;
+        });
+
+        function copyContent() {
+            const content = document.querySelector('.result-content').textContent;
+            navigator.clipboard.writeText(content).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy to Clipboard';
+                }, 2000);
+            });
+        }
+
+        // Preserve selected vibe after page reload
+        const currentVibe = "{{ selected_vibe if selected_vibe else 'Professional' }}";
+        if (currentVibe !== 'Professional') {
+            document.body.className = currentVibe;
+            document.querySelectorAll('.vibe-card').forEach(c => c.classList.remove('selected'));
+            const vibeCard = document.querySelector(`[data-vibe="${currentVibe}"]`);
+            if (vibeCard) vibeCard.classList.add('selected');
+        }
+    </script>
+</body>
+</html>
